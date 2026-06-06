@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Sports Ground Management{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center rounded mb-5" style="background-image: url('../../media/grounds/BACK.jpg'); background-size: cover; background-position: center; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); position: relative;">
+    <!-- Overlay to ensure text is readable over any image -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);"></div>
+    <div class="py-5 position-relative" style="z-index: 1;">
+        <h1 class="display-4 fw-bold">Book Your Sports Ground</h1>
+        <p class="lead mb-4">Find and book the perfect sports ground for your next game or event.</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="{% url 'ground_list' %}" class="btn btn-primary btn-lg px-4 gap-3">Browse Grounds</a>
+            {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg px-4">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<!-- <section class="mb-5">
+    <h2 class="text-center mb-4">Why Use Our Platform?</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-search display-3 text-primary mb-3"></i>
+                    <h5 class="card-title">Easy Search</h5>
+                    <p class="card-text">Find your perfect ground with our simple search system. Filter by sport type, location, and availability.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-calendar-check display-3 text-primary mb-3"></i>
+                    <h5 class="card-title">Simple Booking</h5>
+                    <p class="card-text">Book your ground with just a few clicks. Instant confirmation and easy management of bookings.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-credit-card display-3 text-primary mb-3"></i>
+                    <h5 class="card-title">Secure Payments</h5>
+                    <p class="card-text">Pay securely using multiple payment methods. All transactions are encrypted and safe.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<!-- Featured Grounds Section -->
+{% if featured_grounds %}
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Featured Grounds</h2>
+        <a href="{% url 'ground_list' %}" class="btn btn-outline-primary">View All</a>
+    </div>
+    
+    <div class="row">
+        {% for ground in featured_grounds %}
+        <div class="col-md-4">
+            <div class="card h-100">
+                {% if ground.image %}
+                <img src="{{ ground.image.url }}" class="card-img-top" alt="{{ ground.name }}">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center">
+                    <i class="bi bi-image text-secondary" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ ground.name }}</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="badge bg-secondary">{{ ground.sport_type }}</span>
+                        <span class="rating">
+                            {% if ground.rating %}
+                                <i class="bi bi-star-fill"></i> {{ ground.rating|floatformat:1 }}/5
+                            {% else %}
+                                <i class="bi bi-star"></i> No ratings yet
+                            {% endif %}
+                        </span>
+                    </div>
+                    <p class="card-text">{{ ground.description|truncatechars:100 }}</p>
+                </div>
+                <div class="card-footer bg-white">
+                    <a href="{% url 'ground_detail' ground.id %}" class="btn btn-primary w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- How It Works Section -->
+<section class="mb-5">
+    <h2 class="text-center mb-4">How It Works</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card h-100 border-0">
+                <div class="card-body text-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <h3 class="mb-0">1</h3>
+                    </div>
+                    <h5 class="card-title">Search</h5>
+                    <p class="card-text">Browse our collection of sports grounds and find the one that suits your needs.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0">
+                <div class="card-body text-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <h3 class="mb-0">2</h3>
+                    </div>
+                    <h5 class="card-title">Book</h5>
+                    <p class="card-text">Select your preferred date and time slot, and book the ground instantly.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0">
+                <div class="card-body text-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <h3 class="mb-0">3</h3>
+                    </div>
+                    <h5 class="card-title">Pay</h5>
+                    <p class="card-text">Make a secure payment using your preferred payment method.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0">
+                <div class="card-body text-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <h3 class="mb-0">4</h3>
+                    </div>
+                    <h5 class="card-title">Play</h5>
+                    <p class="card-text">Enjoy your game at the booked time and leave a review afterward.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="text-center py-5 rounded bg-light">
+    <h2 class="mb-3">Ready to Book Your Ground?</h2>
+    <p class="lead mb-4">Join thousands of sports enthusiasts who find and book grounds through our platform.</p>
+    <div class="d-grid gap-2 col-6 mx-auto">
+        <a href="{% url 'ground_list' %}" class="btn btn-primary btn-lg">Find a Ground Now</a>
+    </div>
+</section>
+{% endblock %}
